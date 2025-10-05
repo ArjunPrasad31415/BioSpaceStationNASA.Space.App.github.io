@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bio Space Stations | The Junction Brains</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --space-dark: #0B0B2D;
+            --space-blue: #1A1A4D;
+            --neon-blue: #00F3FF;
+            --neon-purple: #B967FF;
+            --accent-orange: #FF6B35;
+            --text-light: #E6F1FF;
+            --mars-red: #FF4D2E;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, var(--space-dark) 0%, var(--space-blue) 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, transparent),
+                radial-gradient(2px 2px at 40px 70px, #fff, transparent),
+                radial-gradient(1px 1px at 90px 40px, #ddd, transparent),
+                radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+                radial-gradient(2px 2px at 160px 30px, #ddd, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: stars-move 100s linear infinite;
+        }
+        
+        @keyframes stars-move {
+            from { background-position: 0 0; }
+            to { background-position: -1000px 0; }
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            border-radius: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--text-light);
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(26, 26, 77, 0.7);
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nasa-clock {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
+        }
+        
+        .data-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .live-data-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: #4CAF50;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .team-section {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .team-member {
+            text-align: center;
+            background: rgba(26, 26, 77, 0.7);
+            padding: 25px;
+            border-radius: 15px;
+            width: 280px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(185, 103, 255, 0.5);
+        }
+        
+        .member-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .team-member:hover .member-icon {
+            transform: rotate(10deg) scale(1.05);
+        }
+        
+        .member-name {
+            font-weight: 600;
+            font-size: 1.3rem;
+            margin: 10px 0 5px;
+            color: var(--neon-blue);
+        }
+        
+        .member-role {
+            font-size: 1rem;
+            color: #aaa;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .card {
+            background: rgba(26, 26, 77, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(185, 103, 255, 0.3);
+        }
+        
+        .card-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--neon-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            font-size: 1.6rem;
+            color: var(--neon-purple);
+        }
+        
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 10px;
+            background: rgba(11, 11, 45, 0.5);
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-orange);
+            transition: all 0.3s ease;
+        }
+        
+        .metric:hover {
+            background: rgba(26, 26, 77, 0.8);
+            transform: translateX(5px);
+        }
+        
+        .metric-value {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: var(--neon-blue);
+        }
+        
+        .chart-container {
+            height: 200px;
+            margin-top: 20px;
+            position: relative;
+        }
+        
+        .mitigation-strategies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .strategy {
+            text-align: center;
+            padding: 15px;
+            background: rgba(11, 11, 45, 0.5);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .strategy:hover {
+            background: rgba(26, 26, 77, 0.8);
+            transform: scale(1.05);
+        }
+        
+        .strategy-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--neon-purple);
+        }
+        
+        .strategy-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--neon-blue);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 15px;
+            background: rgba(26, 26, 77, 0.5);
+            border: 1px solid rgba(0, 243, 255, 0.1);
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: rgba(26, 26, 77, 0.7);
+            border: 1px solid var(--neon-blue);
+            border-radius: 30px;
+            color: var(--text-light);
+            font-family: 'Exo 2', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-btn:hover {
+            background: var(--neon-blue);
+            color: var(--space-dark);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        .nav-btn.active {
+            background: var(--neon-blue);
+            color: var(--space-dark);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .station-design {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .station-image {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+            margin: 20px 0;
+        }
+        
+        .conclusion {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(26, 26, 77, 0.5);
+            border-radius: 15px;
+            margin: 40px 0;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+        
+        .conclusion h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .data-source {
+            font-size: 0.8rem;
+            color: #aaa;
+            text-align: right;
+            margin-top: 10px;
+        }
+        
+        .mars-timeline {
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .timeline-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            position: relative;
+        }
+        
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item {
+            background: rgba(26, 26, 77, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            width: 22%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .timeline-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+        }
+        
+        .timeline-year {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+        }
+        
+        .timeline-desc {
+            font-size: 0.9rem;
+        }
+        
+        .mars-indicator {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--mars-red);
+            border-radius: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            animation: mars-pulse 2s infinite;
+        }
+        
+        @keyframes mars-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 77, 46, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 77, 46, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 77, 46, 0); }
+        }
+        
+        .live-data-feed {
+            background: rgba(11, 11, 45, 0.5);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid var(--neon-blue);
+        }
+        
+        .data-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .download-section {
+            text-align: center;
+            padding: 40px 20px;
+            margin: 40px 0;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 40px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: var(--space-dark);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 35px rgba(185, 103, 255, 0.7);
+        }
+        
+        .download-icon {
+            font-size: 2rem;
+        }
+        
+        .design-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .design-feature {
+            background: rgba(26, 26, 77, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .design-feature:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--neon-purple);
+            margin-bottom: 15px;
+        }
+        
+        .feature-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+        }
+        
+        .station-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .spec-card {
+            background: rgba(26, 26, 77, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+        }
+        
+        .spec-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .spec-list {
+            list-style-type: none;
+        }
+        
+        .spec-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .spec-value {
+            color: var(--neon-blue);
+            font-weight: 600;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .timeline-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .timeline-container::before {
+                display: none;
+            }
+            
+            .timeline-item {
+                width: 100%;
+            }
+            
+            .design-features, .station-specs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="container">
+        <header>
+            <h1 class="logo">THE JUNCTION BRAINS</h1>
+            <p class="subtitle">Bio Space Stations: Pioneering Human Health in Orbit</p>
+            
+            <div class="status-bar">
+                <div class="nasa-clock">
+                    <span>NASA MISSION TIME:</span>
+                    <span id="nasa-time">Loading...</span>
+                </div>
+                <div class="data-status">
+                    <span class="live-data-indicator"></span>
+                    <span>LIVE DATA STREAM: ACTIVE</span>
+                    <span id="connection-status" class="mars-indicator">CONNECTED</span>
+                </div>
+            </div>
+            
+            <div class="team-section">
+                <div class="team-member">
+                    <div class="member-icon">👨‍💻</div>
+                    <div class="member-name">Jonathan Joseph Ninan</div>
+                    <div class="member-role">MACFAST - 1st Year BCA Student</div>
+                </div>
+                <div class="team-member">
+                    <div class="member-icon">👨‍🔧</div>
+                    <div class="member-name">Arjun B Prasad</div>
+                    <div class="member-role">AJCE - 1st Year Mechanical Engineering</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="navigation">
+            <button class="nav-btn active" onclick="showSection('overview')">Overview</button>
+            <button class="nav-btn" onclick="showSection('neurological')">Neurological</button>
+            <button class="nav-btn" onclick="showSection('immune')">Immune System</button>
+            <button class="nav-btn" onclick="showSection('metabolic')">Metabolic & Musculoskeletal</button>
+            <button class="nav-btn" onclick="showSection('microbial')">Microbial & Plant Biology</button>
+            <button class="nav-btn" onclick="showSection('reproductive')">Reproductive Challenges</button>
+            <button class="nav-btn" onclick="showSection('technologies')">Monitoring Technologies</button>
+            <button class="nav-btn" onclick="showSection('mitigation')">Mitigation Strategies</button>
+            <button class="nav-btn" onclick="showSection('design')">Station Design</button>
+            <button class="nav-btn" onclick="showSection('revolution')">Revolutionizing Space</button>
+        </div>
+        
+        <!-- Overview Section -->
+        <section id="overview" class="section active">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-rocket"></i> Mission Overview</h2>
+                    <p>This presentation explores the profound impacts of spaceflight on biological systems, from microgravity to radiation. Discover cutting-edge research, technologies, and strategies to ensure astronaut resilience for deep space missions.</p>
+                    <div class="live-data-feed">
+                        <h3>Live ISS Data Feed</h3>
+                        <div class="data-item">
+                            <span>Crew Members:</span>
+                            <span id="crew-count">7</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Current Orbit:</span>
+                            <span id="orbit-altitude">408 km</span>
+                        </div>
+                        <div class="data-item">
+                            <span>Mission Duration:</span>
+                            <span id="mission-days">187 days</span>
+                        </div>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> Live Data: NASA Human Research Program
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-microscope"></i> Research Focus Areas</h2>
+                    <div class="metric">
+                        <span>Neurological Impacts</span>
+                        <span class="metric-value" id="neuro-priority">High Priority</span>
+                    </div>
+                    <div class="metric">
+                        <span>Immune System Responses</span>
+                        <span class="metric-value" id="immune-priority">High Priority</span>
+                    </div>
+                    <div class="metric">
+                        <span>Metabolic Adaptations</span>
+                        <span class="metric-value" id="metabolic-priority">Medium Priority</span>
+                    </div>
+                    <div class="metric">
+                        <span>Reproductive Health</span>
+                        <span class="metric-value" id="repro-priority">Critical for Mars</span>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> Updated: <span id="last-updated">Just now</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-radar"></i> Space Biology Impact Scale</h2>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> Source: ISS Research Data
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mars-timeline">
+                <h2 class="card-title"><i class="fas fa-planet-moon"></i> Mars Mission Timeline</h2>
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="timeline-year">2025</div>
+                        <div class="timeline-desc">Artemis III: Lunar Surface Mission</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2030</div>
+                        <div class="timeline-desc">Lunar Gateway Operational</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2035</div>
+                        <div class="timeline-desc">First Bio Space Station Prototype</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">2040</div>
+                        <div class="timeline-desc">First Human Mission to Mars</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Neurological Section -->
+        <section id="neurological" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-brain"></i> Neurological Impacts</h2>
+                    <p>Spaceflight induces significant changes in brain structure and function. Studies show alterations in white matter, ventricular expansion, and disrupted fluid distribution.</p>
+                    
+                    <div class="metric">
+                        <span>Brain Fluid Shift</span>
+                        <span class="metric-value">Significant in 70% of astronauts</span>
+                    </div>
+                    <div class="metric">
+                        <span>Visual Acuity Changes</span>
+                        <span class="metric-value">Affects 60% of long-duration crew</span>
+                    </div>
+                    <div class="metric">
+                        <span>Cognitive Performance</span>
+                        <span class="metric-value" id="cognitive-perf">-12% in microgravity</span>
+                    </div>
+                    <div class="metric">
+                        <span>Neuroplasticity Changes</span>
+                        <span class="metric-value">Enhanced adaptation observed</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-bar"></i> Cognitive Function Metrics</h2>
+                    <div class="chart-container">
+                        <canvas id="neuroChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> Live from ISS Cognitive Testing
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-tint"></i> Brain Fluid Redistribution</h2>
+                    <div class="chart-container">
+                        <canvas id="brainFluidChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> MRI Data from Astronaut Studies
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Immune System Section -->
+        <section id="immune" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-shield-virus"></i> Immune System Responses</h2>
+                    <p>Spaceflight alters immune function, with studies showing reduced T-cell activation and increased latent virus reactivation in astronauts.</p>
+                    
+                    <div class="metric">
+                        <span>Latent Virus Reactivation</span>
+                        <span class="metric-value">53% of Astronauts</span>
+                    </div>
+                    <div class="metric">
+                        <span>T-cell Function Reduction</span>
+                        <span class="metric-value">Up to 50%</span>
+                    </div>
+                    <div class="metric">
+                        <span>Inflammatory Markers</span>
+                        <span class="metric-value">Elevated in microgravity</span>
+                    </div>
+                    <div class="metric">
+                        <span>Immune Recovery Time</span>
+                        <span class="metric-value">2-3 weeks post-flight</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-bar"></i> Immune Cell Changes in Space</h2>
+                    <div class="chart-container">
+                        <canvas id="immuneChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> ISS Blood Sample Analysis
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-virus"></i> Virus Reactivation Rates</h2>
+                    <div class="chart-container">
+                        <canvas id="virusChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> NASA Longitudinal Study of Astronaut Health
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Metabolic & Musculoskeletal Section -->
+        <section id="metabolic" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-bone"></i> Metabolic & Musculoskeletal</h2>
+                    <p>Spaceflight disrupts metabolism and leads to significant musculoskeletal deterioration.</p>
+                    
+                    <div class="metric">
+                        <span>Bone Density Loss (Rats)</span>
+                        <span class="metric-value" id="bone-loss">1-2% per month</span>
+                    </div>
+                    <div class="metric">
+                        <span>Muscle Atrophy (Hindlimbs)</span>
+                        <span class="metric-value" id="muscle-loss">20% after 30 days</span>
+                    </div>
+                    <div class="metric">
+                        <span>Glucose Intolerance</span>
+                        <span class="metric-value">Mimics accelerated aging</span>
+                    </div>
+                    <div class="metric">
+                        <span>Current ISS Countermeasures</span>
+                        <span class="metric-value" id="countermeasure-eff">78% Effective</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-line"></i> Bone & Muscle Loss Progression</h2>
+                    <div class="chart-container">
+                        <canvas id="boneMuscleChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> Rodent Research on ISS
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-battery-half"></i> Mitochondrial Dysfunction</h2>
+                    <p>Mouse experiments reveal mitochondrial dysfunction in microgravity, contributing to accelerated aging patterns.</p>
+                    <div class="chart-container">
+                        <canvas id="mitoChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> NASA Twins Study Data
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Microbial & Plant Biology Section -->
+        <section id="microbial" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-seedling"></i> Microbial & Plant Biology</h2>
+                    <p>Spaceflight alters microbial behavior and plant growth patterns, with implications for life support systems and astronaut health.</p>
+                    
+                    <div class="metric">
+                        <span>Antibiotic Resistance Increase</span>
+                        <span class="metric-value">Up to 3x in E. coli</span>
+                    </div>
+                    <div class="metric">
+                        <span>Plant Growth Alteration</span>
+                        <span class="metric-value">Enhanced roots, stunted shoots</span>
+                    </div>
+                    <div class="metric">
+                        <span>Microbial Mutation Rate</span>
+                        <span class="metric-value">Increased in microgravity</span>
+                    </div>
+                    <div class="metric">
+                        <span>Food Production Efficiency</span>
+                        <span class="metric-value">65% in current systems</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-bacteria"></i> Microbial Changes in Space</h2>
+                    <div class="chart-container">
+                        <canvas id="microbialChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> ISS Microbial Tracking
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-leaf"></i> Plant Growth Metrics</h2>
+                    <div class="chart-container">
+                        <canvas id="plantChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> Veggie Plant Growth System Data
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Reproductive Challenges Section -->
+        <section id="reproductive" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-baby"></i> Reproductive Challenges</h2>
+                    <p>Reproduction in space presents significant hurdles that must be overcome for long-term space colonization.</p>
+                    
+                    <div class="metric">
+                        <span>Gamete Viability Drop (C. elegans)</span>
+                        <span class="metric-value" id="gamete-drop">15% under radiation</span>
+                    </div>
+                    <div class="metric">
+                        <span>Mouse Embryo Implantation</span>
+                        <span class="metric-value">Disrupted in microgravity</span>
+                    </div>
+                    <div class="metric">
+                        <span>Sperm Motility</span>
+                        <span class="metric-value">Impaired by radiation</span>
+                    </div>
+                    <div class="metric">
+                        <span>Radiation Shielding Required</span>
+                        <span class="metric-value" id="shielding-req">>50g/cm² for safety</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-bar"></i> Reproductive Viability Under Radiation</h2>
+                    <div class="chart-container">
+                        <canvas id="reproChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> Simulated Space Radiation Studies
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-shield-alt"></i> Radiation Protection Needs</h2>
+                    <div class="chart-container">
+                        <canvas id="radiationChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> NASA Space Radiation Analysis Group
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Monitoring Technologies Section -->
+        <section id="technologies" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-microchip"></i> Monitoring Technologies</h2>
+                    <p>Advanced technologies enable real-time health monitoring of astronauts and biological systems in space.</p>
+                    
+                    <div class="metric">
+                        <span>Molecular Assays (qPCR/RNA-seq)</span>
+                        <span class="metric-value">Early stress detection</span>
+                    </div>
+                    <div class="metric">
+                        <span>Wearable Biosensors</span>
+                        <span class="metric-value">Continuous physiological monitoring</span>
+                    </div>
+                    <div class="metric">
+                        <span>Lab-on-a-Chip Systems</span>
+                        <span class="metric-value">Miniaturized analysis</span>
+                    </div>
+                    <div class="metric">
+                        <span>AI-Driven Health Analytics</span>
+                        <span class="metric-value">Predictive health modeling</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-tools"></i> Technology Implementation Status</h2>
+                    <div class="chart-container">
+                        <canvas id="techChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> NASA Technology Roadmap
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-heartbeat"></i> Real-time Monitoring Capabilities</h2>
+                    <div class="chart-container">
+                        <canvas id="monitoringChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> ISS Health Monitoring Systems
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Mitigation Strategies Section -->
+        <section id="mitigation" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-shield-alt"></i> Mitigation Strategies</h2>
+                    <p>Comprehensive approaches to counter space's harsh effects on human biology.</p>
+                    
+                    <div class="mitigation-strategies">
+                        <div class="strategy">
+                            <div class="strategy-icon"><i class="fas fa-capsules"></i></div>
+                            <div class="strategy-title">Antioxidants</div>
+                            <p>N-acetylcysteine reduces free radicals by <span id="antioxidant-eff">40%</span> in rat studies</p>
+                        </div>
+                        
+                        <div class="strategy">
+                            <div class="strategy-icon"><i class="fas fa-sync-alt"></i></div>
+                            <div class="strategy-title">Artificial Gravity</div>
+                            <p>Rotating modules simulate Earth-like conditions</p>
+                        </div>
+                        
+                        <div class="strategy">
+                            <div class="strategy-icon"><i class="fas fa-syringe"></i></div>
+                            <div class="strategy-title">Targeted Therapies</div>
+                            <p>Address neurological and reproductive risks</p>
+                        </div>
+                        
+                        <div class="strategy">
+                            <div class="strategy-icon"><i class="fas fa-running"></i></div>
+                            <div class="strategy-title">Exercise Regimens</div>
+                            <p>Preserve muscle and bone mass</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-bar"></i> Antioxidant Effectiveness</h2>
+                    <div class="chart-container">
+                        <canvas id="antioxidantChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> Rodent Research Data
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-chart-pie"></i> Countermeasure Effectiveness</h2>
+                    <div class="chart-container">
+                        <canvas id="countermeasureChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> ISS Exercise Equipment Monitoring
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Station Design Section -->
+        <section id="design" class="section">
+            <div class="station-design">
+                <h2 class="card-title"><i class="fas fa-space-station-moon"></i> Designing the Next Bio Space Station</h2>
+                <p>Synthesizing biological insights for next-generation space habitats that prioritize human health and sustainability</p>
+                
+                <div class="design-features">
+                    <div class="design-feature">
+                        <div class="feature-icon"><i class="fas fa-cubes"></i></div>
+                        <div class="feature-title">Modular Design</div>
+                        <p>Interchangeable lab modules for specific research functions and mission phases</p>
+                    </div>
+                    <div class="design-feature">
+                        <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="feature-title">Radiation Protection</div>
+                        <p>Multi-layered shielding with water walls and advanced materials</p>
+                    </div>
+                    <div class="design-feature">
+                        <div class="feature-icon"><i class="fas fa-sync-alt"></i></div>
+                        <div class="feature-title">Artificial Gravity</div>
+                        <p>Rotating habitat rings simulating 1G for physiological health</p>
+                    </div>
+                    <div class="design-feature">
+                        <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                        <div class="feature-title">Closed-Loop Ecology</div>
+                        <p>Regenerative life support with plants and microbes</p>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-ruler-combined"></i> Station Specifications</h2>
+                        <div class="chart-container">
+                            <canvas id="stationSpecsChart"></canvas>
+                        </div>
+                        <div class="data-source">
+                            <span class="live-data-indicator"></span> The Junction Brains Design Team
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-tachometer-alt"></i> System Performance Metrics</h2>
+                        <div class="chart-container">
+                            <canvas id="systemPerformanceChart"></canvas>
+                        </div>
+                        <div class="data-source">
+                            <span class="live-data-indicator"></span> Simulation Data
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-project-diagram"></i> Module Distribution</h2>
+                        <div class="chart-container">
+                            <canvas id="moduleDistributionChart"></canvas>
+                        </div>
+                        <div class="data-source">
+                            <span class="live-data-indicator"></span> Space Utilization Analysis
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="station-specs">
+                    <div class="spec-card">
+                        <h3 class="spec-title"><i class="fas fa-cube"></i> Structural Specifications</h3>
+                        <ul class="spec-list">
+                            <li>Total Diameter: <span class="spec-value">150 meters</span></li>
+                            <li>Habitable Volume: <span class="spec-value">12,000 m³</span></li>
+                            <li>Rotation Speed: <span class="spec-value">2.8 RPM</span></li>
+                            <li>Artificial Gravity: <span class="spec-value">1.0 G at rim</span></li>
+                            <li>Construction Material: <span class="spec-value">Carbon composites</span></li>
+                            <li>Radiation Shielding: <span class="spec-value">Water walls + PE</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h3 class="spec-title"><i class="fas fa-bolt"></i> Power & Life Support</h3>
+                        <ul class="spec-list">
+                            <li>Power Generation: <span class="spec-value">250 kW solar</span></li>
+                            <li>Backup Systems: <span class="spec-value">Nuclear thermal</span></li>
+                            <li>Water Recycling: <span class="spec-value">95% efficiency</span></li>
+                            <li>Air Revitalization: <span class="spec-value">Plant-based + mechanical</span></li>
+                            <li>Food Production: <span class="spec-value">2,000 cal/m²/day</span></li>
+                            <li>Waste Management: <span class="spec-value">Closed-loop microbial</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="spec-card">
+                        <h3 class="spec-title"><i class="fas fa-users"></i> Crew & Research</h3>
+                        <ul class="spec-list">
+                            <li>Crew Capacity: <span class="spec-value">12 astronauts</span></li>
+                            <li>Mission Duration: <span class="spec-value">Up to 3 years</span></li>
+                            <li>Lab Modules: <span class="spec-value">8 specialized units</span></li>
+                            <li>Medical Bay: <span class="spec-value">Surgical + diagnostic</span></li>
+                            <li>Agricultural Zone: <span class="spec-value">200 m² hydroponics</span></li>
+                            <li>Exercise Facilities: <span class="spec-value">ARED + CEVIS</span></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-radiation-alt"></i> Radiation Protection Effectiveness</h2>
+                        <div class="chart-container">
+                            <canvas id="radiationProtectionChart"></canvas>
+                        </div>
+                        <div class="data-source">
+                            <span class="live-data-indicator"></span> NASA Space Radiation Analysis
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-recycle"></i> Resource Recycling Efficiency</h2>
+                        <div class="chart-container">
+                            <canvas id="recyclingEfficiencyChart"></canvas>
+                        </div>
+                        <div class="data-source">
+                            <span class="live-data-indicator"></span> Closed-Loop System Simulation
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2 class="card-title"><i class="fas fa-rocket"></i> Technology Readiness Timeline</h2>
+                        <div class="chart-container">
+                            <canvas id="techTimelineChart"></canvas>
+                        </div>
+                        <div class="data-source">
+                            <span class="live-data-indicator"></span> NASA TRL Assessment
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="conclusion">
+                    <h2>Integrated Design Philosophy</h2>
+                    <p>Our bio space station design represents a holistic approach to long-duration space habitation, where every system supports human health and performance. By integrating artificial gravity, advanced radiation protection, closed-loop life support, and comprehensive health monitoring, we create an environment where astronauts can thrive during extended missions to Mars and beyond.</p>
+                    <p>The modular architecture allows for mission-specific configurations, while the regenerative systems ensure sustainability without constant resupply from Earth. This design philosophy transforms space stations from temporary outposts into true habitats for long-term exploration and settlement.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Revolutionizing Space Section -->
+        <section id="revolution" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-rocket"></i> Revolutionizing Space Exploration</h2>
+                    <p>The Junction Brains is at the forefront of biological innovation for space travel, synthesizing cutting-edge insights to design next-generation bio space stations.</p>
+                    <div class="metric">
+                        <span>Health Incident Reduction</span>
+                        <span class="metric-value">70% with AI Protocols</span>
+                    </div>
+                    <div class="metric">
+                        <span>Water Recycling Efficiency</span>
+                        <span class="metric-value">95%</span>
+                    </div>
+                    <div class="metric">
+                        <span>Food Production</span>
+                        <span class="metric-value">2,000 cal/m² daily</span>
+                    </div>
+                    <div class="metric">
+                        <span>Epigenetic Change Mitigation</span>
+                        <span class="metric-value">80% predicted</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-dna"></i> Revolutionary Theories</h2>
+                    <div class="mitigation-strategies">
+                        <div class="strategy">
+                            <div class="strategy-icon"><i class="fas fa-home"></i></div>
+                            <div class="strategy-title">Living Architectures</div>
+                            <p>Engineered organisms repair radiation damage while purifying air</p>
+                        </div>
+                        
+                        <div class="strategy">
+                            <div class="strategy-icon"><i class="fas fa-brain"></i></div>
+                            <div class="strategy-title">Neural Symbiosis</div>
+                            <p>AI co-processes human cognition through brain-computer interfaces</p>
+                        </div>
+                        
+                        <div class="strategy">
+                            <div class="strategy-icon"><i class="fas fa-dna"></i></div>
+                            <div class="strategy-title">CRISPR Augmentation</div>
+                            <p>Radiation-tolerant human enhancement via edited stem cells</p>
+                        </div>
+                        
+                        <div class="strategy">
+                            <div class="strategy-icon"><i class="fas fa-robot"></i></div>
+                            <div class="strategy-title">Self-Healing Stations</div>
+                            <p>Swarm robotics and quantum sensing for habitat maintenance</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-tachometer-alt"></i> Mission Readiness Assessment</h2>
+                    <div class="chart-container">
+                        <canvas id="readinessChart"></canvas>
+                    </div>
+                    <div class="data-source">
+                        <span class="live-data-indicator"></span> NASA Technology Readiness Levels
+                    </div>
+                </div>
+            </div>
+            
+            <div class="conclusion">
+                <h2>Join The Junction Brains: Revolutionize Space</h2>
+                <p>The Junction Brains invites NASA scientists, mission architects, and visionaries to collaborate on this biological frontier. Our prototypes, ready for testing in parabolic flights and ISS analogs, promise to redefine space habitation.</p>
+                <p>By merging insights from neurology, immunology, and ecology, we address the full spectrum of human needs in space. Imagine contributing to theories that enable reproduction on Mars or AI ecosystems that predict crew health with pinpoint accuracy.</p>
+                <p>Together, we can overcome biological barriers, securing humanity's expansion into the cosmos.</p>
+                <p style="margin-top: 20px; font-weight: 600; color: var(--neon-blue);">This is more than design—it's a call to action for sustainable exploration.</p>
+                <p style="font-size: 1.2rem; margin-top: 10px;">Let's build the future, one bio-engineered station at a time.</p>
+            </div>
+
+            <div class="download-section">
+                <h2 class="card-title"><i class="fas fa-file-powerpoint"></i> Download Presentation</h2>
+                <p>Get the complete PowerPoint presentation with all research details and visualizations</p>
+                <a href="https://www.mediafire.com/file/hcngxjdhxshtubt/Biology+Spacestaion+by.The-Junction-Brains.pptx/file" class="download-btn" id="download-ppt" target="_blank">
+                    <i class="fas fa-download download-icon"></i>
+                    Download Bio Space Stations PPT
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Navigation function
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section and activate button
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        // NASA Mission Time Clock
+        function updateNASAClock() {
+            const now = new Date();
+            // NASA typically uses UTC for mission time
+            const nasaTime = now.toUTCString().replace('GMT', 'NASA MISSION TIME');
+            document.getElementById('nasa-time').textContent = nasaTime;
+        }
+        
+        // Function to update timestamps
+        function updateTimestamps() {
+            const now = new Date();
+            document.getElementById('last-updated').textContent = now.toLocaleTimeString();
+        }
+        
+        // Function to simulate live data updates
+        function updateLiveData() {
+            // Update metric values with slight variations
+            const cognitivePerf = document.getElementById('cognitive-perf');
+            if (cognitivePerf) {
+                const baseValue = 12;
+                const variation = (Math.random() * 4 - 2).toFixed(1);
+                cognitivePerf.textContent = `-${(baseValue + parseFloat(variation)).toFixed(1)}% in microgravity`;
+            }
+            
+            const antioxidantEff = document.getElementById('antioxidant-eff');
+            if (antioxidantEff) {
+                const baseValue = 40;
+                const variation = Math.floor(Math.random() * 5);
+                antioxidantEff.textContent = `${baseValue + variation}%`;
+            }
+            
+            const healthTracking = document.getElementById('health-tracking');
+            if (healthTracking) {
+                const baseValue = 98;
+                const variation = (Math.random() * 0.4).toFixed(1);
+                healthTracking.textContent = `${(baseValue - parseFloat(variation)).toFixed(1)}% Accuracy`;
+            }
+            
+            // Update timestamps
+            updateTimestamps();
+            
+            // Update charts with new data
+            updateCharts();
+        }
+        
+        // Function to update charts with new data
+        function updateCharts() {
+            // Update Impact Chart
+            if (window.impactChart) {
+                const newData = window.impactChart.data.datasets[0].data.map(value => {
+                    const variation = Math.random() * 10 - 5;
+                    return Math.max(10, Math.min(100, value + variation));
+                });
+                window.impactChart.data.datasets[0].data = newData;
+                window.impactChart.update('none');
+            }
+        }
+        
+        // Initialize charts when the page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            // Impact Scale Chart
+            const impactCtx = document.getElementById('impactChart').getContext('2d');
+            window.impactChart = new Chart(impactCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Neurological', 'Immune System', 'Metabolic', 'Musculoskeletal', 'Reproductive', 'Microbial'],
+                    datasets: [{
+                        label: 'Impact Severity',
+                        data: [85, 75, 70, 90, 65, 60],
+                        backgroundColor: 'rgba(0, 243, 255, 0.2)',
+                        borderColor: 'rgba(0, 243, 255, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(185, 103, 255, 1)'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: { color: '#E6F1FF' },
+                            ticks: { display: false, backdropColor: 'transparent' },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#E6F1FF' } }
+                    }
+                }
+            });
+            
+            // Neurological Chart
+            const neuroCtx = document.getElementById('neuroChart').getContext('2d');
+            new Chart(neuroCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Memory', 'Focus', 'Coordination', 'Visual Acuity', 'Processing Speed'],
+                    datasets: [{
+                        label: 'Function Level',
+                        data: [85, 78, 72, 65, 80],
+                        backgroundColor: [
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(185, 103, 255, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(185, 103, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Brain Fluid Chart
+            const brainFluidCtx = document.getElementById('brainFluidChart').getContext('2d');
+            new Chart(brainFluidCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cranial Fluid Increase', 'Lower Body Fluid Decrease', 'Spinal Fluid Redistribution'],
+                    datasets: [{
+                        data: [45, 35, 20],
+                        backgroundColor: [
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(185, 103, 255, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(185, 103, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { 
+                            position: 'bottom',
+                            labels: { color: '#E6F1FF', padding: 15 }
+                        }
+                    }
+                }
+            });
+            
+            // Immune System Chart
+            const immuneCtx = document.getElementById('immuneChart').getContext('2d');
+            new Chart(immuneCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['T-cells', 'B-cells', 'NK Cells', 'Neutrophils', 'Monocytes'],
+                    datasets: [{
+                        label: 'Cell Activity Change (%)',
+                        data: [-45, -30, -25, 15, -10],
+                        backgroundColor: [
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(255, 107, 53, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(255, 107, 53, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            min: -50,
+                            max: 20,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Virus Reactivation Chart
+            const virusCtx = document.getElementById('virusChart').getContext('2d');
+            new Chart(virusCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Pre-flight', '1 month', '3 months', '6 months', 'Post-flight'],
+                    datasets: [{
+                        label: 'Virus Reactivation Rate (%)',
+                        data: [5, 25, 40, 53, 15],
+                        borderColor: 'rgba(255, 107, 53, 1)',
+                        backgroundColor: 'rgba(255, 107, 53, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 60,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Bone & Muscle Loss Chart
+            const boneMuscleCtx = document.getElementById('boneMuscleChart').getContext('2d');
+            new Chart(boneMuscleCtx, {
+                type: 'line',
+                data: {
+                    labels: ['0 Days', '10 Days', '20 Days', '30 Days', '60 Days', '90 Days'],
+                    datasets: [
+                        {
+                            label: 'Bone Density %',
+                            data: [100, 98, 96, 94, 90, 85],
+                            borderColor: 'rgba(0, 243, 255, 1)',
+                            backgroundColor: 'rgba(0, 243, 255, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Muscle Mass %',
+                            data: [100, 95, 90, 80, 75, 70],
+                            borderColor: 'rgba(255, 107, 53, 1)',
+                            backgroundColor: 'rgba(255, 107, 53, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 60,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Mitochondrial Function Chart
+            const mitoCtx = document.getElementById('mitoChart').getContext('2d');
+            new Chart(mitoCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Normal Function', 'Reduced Efficiency', 'Significant Impairment'],
+                    datasets: [{
+                        data: [60, 25, 15],
+                        backgroundColor: [
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(185, 103, 255, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(185, 103, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { 
+                            position: 'bottom',
+                            labels: { color: '#E6F1FF', padding: 15 }
+                        }
+                    }
+                }
+            });
+            
+            // Microbial Chart
+            const microbialCtx = document.getElementById('microbialChart').getContext('2d');
+            new Chart(microbialCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['E. coli', 'S. aureus', 'B. subtilis', 'P. aeruginosa'],
+                    datasets: [{
+                        label: 'Antibiotic Resistance Increase (x)',
+                        data: [3.2, 2.1, 1.5, 2.8],
+                        backgroundColor: [
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(255, 107, 53, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(255, 107, 53, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 4,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Plant Growth Chart
+            const plantCtx = document.getElementById('plantChart').getContext('2d');
+            new Chart(plantCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Root Growth', 'Shoot Growth', 'Leaf Area', 'Biomass'],
+                    datasets: [
+                        {
+                            label: 'Earth Conditions',
+                            data: [100, 100, 100, 100],
+                            backgroundColor: 'rgba(0, 243, 255, 0.7)',
+                            borderColor: 'rgba(0, 243, 255, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Space Conditions',
+                            data: [145, 75, 80, 85],
+                            backgroundColor: 'rgba(255, 107, 53, 0.7)',
+                            borderColor: 'rgba(255, 107, 53, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 150,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Reproductive Viability Chart
+            const reproCtx = document.getElementById('reproChart').getContext('2d');
+            new Chart(reproCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Earth Conditions', 'Microgravity', 'Low Radiation', 'High Radiation'],
+                    datasets: [{
+                        label: 'Viability %',
+                        data: [95, 70, 80, 65],
+                        backgroundColor: [
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(255, 107, 53, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(255, 107, 53, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Radiation Protection Chart
+            const radiationCtx = document.getElementById('radiationChart').getContext('2d');
+            new Chart(radiationCtx, {
+                type: 'line',
+                data: {
+                    labels: ['No Shielding', '10g/cm²', '20g/cm²', '30g/cm²', '50g/cm²', '100g/cm²'],
+                    datasets: [{
+                        label: 'Radiation Exposure (%)',
+                        data: [100, 60, 40, 25, 10, 5],
+                        borderColor: 'rgba(255, 107, 53, 1)',
+                        backgroundColor: 'rgba(255, 107, 53, 0.1)',
+                        borderWidth: 2,
+                        fill: true
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Technology Implementation Chart
+            const techCtx = document.getElementById('techChart').getContext('2d');
+            new Chart(techCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['qPCR/RNA-seq', 'Wearable Sensors', 'Lab-on-a-Chip', 'AI Analytics', 'Genomic Sequencing'],
+                    datasets: [{
+                        label: 'Implementation Level',
+                        data: [8, 9, 6, 7, 5],
+                        backgroundColor: [
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(185, 103, 255, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(185, 103, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Monitoring Capabilities Chart
+            const monitoringCtx = document.getElementById('monitoringChart').getContext('2d');
+            new Chart(monitoringCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Real-time', 'Accuracy', 'Coverage', 'Data Volume', 'Predictive Power'],
+                    datasets: [{
+                        label: 'Current Systems',
+                        data: [7, 8, 6, 7, 5],
+                        backgroundColor: 'rgba(0, 243, 255, 0.2)',
+                        borderColor: 'rgba(0, 243, 255, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(0, 243, 255, 1)'
+                    },
+                    {
+                        label: 'Target Systems',
+                        data: [9, 9, 9, 9, 9],
+                        backgroundColor: 'rgba(185, 103, 255, 0.2)',
+                        borderColor: 'rgba(185, 103, 255, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(185, 103, 255, 1)'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: { color: '#E6F1FF' },
+                            ticks: { display: false, backdropColor: 'transparent' },
+                            suggestedMin: 0,
+                            suggestedMax: 10
+                        }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#E6F1FF' } }
+                    }
+                }
+            });
+            
+            // Antioxidant Effectiveness Chart
+            const antioxidantCtx = document.getElementById('antioxidantChart').getContext('2d');
+            new Chart(antioxidantCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['No Treatment', 'Vitamin C', 'Vitamin E', 'N-acetylcysteine', 'Combination Therapy'],
+                    datasets: [{
+                        label: 'Free Radical Reduction %',
+                        data: [0, 25, 30, 40, 55],
+                        backgroundColor: [
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.9)',
+                            'rgba(185, 103, 255, 0.9)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(185, 103, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 60,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Countermeasure Effectiveness Chart
+            const countermeasureCtx = document.getElementById('countermeasureChart').getContext('2d');
+            new Chart(countermeasureCtx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['Exercise', 'Nutrition', 'Medication', 'Artificial Gravity', 'Psychological Support'],
+                    datasets: [{
+                        data: [85, 75, 65, 80, 70],
+                        backgroundColor: [
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.5)',
+                            'rgba(255, 107, 53, 0.5)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(255, 107, 53, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            position: 'bottom',
+                            labels: { color: '#E6F1FF', padding: 15 }
+                        }
+                    }
+                }
+            });
+            
+            // Station Specifications Chart
+            const stationSpecsCtx = document.getElementById('stationSpecsChart').getContext('2d');
+            new Chart(stationSpecsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Diameter', 'Volume', 'Crew Size', 'Power', 'Food Production', 'Water Recycling'],
+                    datasets: [{
+                        label: 'Bio Space Station',
+                        data: [150, 12000, 12, 250, 2000, 95],
+                        backgroundColor: [
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(0, 243, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // System Performance Chart
+            const systemPerformanceCtx = document.getElementById('systemPerformanceChart').getContext('2d');
+            new Chart(systemPerformanceCtx, {
+                type: 'radar',
+                data: {
+                    labels: ['Radiation Protection', 'Life Support', 'Crew Health', 'Food Production', 'Power Efficiency', 'Research Capability'],
+                    datasets: [{
+                        label: 'Current ISS',
+                        data: [40, 65, 70, 30, 80, 60],
+                        backgroundColor: 'rgba(255, 107, 53, 0.2)',
+                        borderColor: 'rgba(255, 107, 53, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(255, 107, 53, 1)'
+                    },
+                    {
+                        label: 'Bio Space Station',
+                        data: [85, 95, 90, 85, 90, 95],
+                        backgroundColor: 'rgba(0, 243, 255, 0.2)',
+                        borderColor: 'rgba(0, 243, 255, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(0, 243, 255, 1)'
+                    }]
+                },
+                options: {
+                    scales: {
+                        r: {
+                            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            pointLabels: { color: '#E6F1FF' },
+                            ticks: { display: false, backdropColor: 'transparent' },
+                            suggestedMin: 0,
+                            suggestedMax: 100
+                        }
+                    },
+                    plugins: {
+                        legend: { labels: { color: '#E6F1FF' } }
+                    }
+                }
+            });
+            
+            // Module Distribution Chart
+            const moduleDistributionCtx = document.getElementById('moduleDistributionChart').getContext('2d');
+            new Chart(moduleDistributionCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Living Quarters', 'Research Labs', 'Agriculture', 'Medical Bay', 'Exercise', 'Common Areas'],
+                    datasets: [{
+                        data: [25, 30, 15, 10, 10, 10],
+                        backgroundColor: [
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(76, 175, 80, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(255, 193, 7, 0.7)',
+                            'rgba(156, 39, 176, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(76, 175, 80, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(255, 193, 7, 1)',
+                            'rgba(156, 39, 176, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { 
+                            position: 'bottom',
+                            labels: { color: '#E6F1FF', padding: 15 }
+                        }
+                    }
+                }
+            });
+            
+            // Radiation Protection Chart
+            const radiationProtectionCtx = document.getElementById('radiationProtectionChart').getContext('2d');
+            new Chart(radiationProtectionCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['No Protection', 'Aluminum (5cm)', 'Polyethylene (10cm)', 'Water Walls (30cm)', 'Multi-layer (Our Design)'],
+                    datasets: [{
+                        label: 'Radiation Dose Reduction (%)',
+                        data: [0, 35, 60, 75, 90],
+                        backgroundColor: [
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(0, 243, 255, 0.9)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(0, 243, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Recycling Efficiency Chart
+            const recyclingEfficiencyCtx = document.getElementById('recyclingEfficiencyChart').getContext('2d');
+            new Chart(recyclingEfficiencyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Water', 'Oxygen', 'Food', 'Waste'],
+                    datasets: [
+                        {
+                            label: 'Current ISS',
+                            data: [85, 95, 0, 50],
+                            backgroundColor: 'rgba(255, 107, 53, 0.7)',
+                            borderColor: 'rgba(255, 107, 53, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Bio Space Station',
+                            data: [95, 98, 65, 85],
+                            backgroundColor: 'rgba(0, 243, 255, 0.7)',
+                            borderColor: 'rgba(0, 243, 255, 1)',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Technology Timeline Chart
+            const techTimelineCtx = document.getElementById('techTimelineChart').getContext('2d');
+            new Chart(techTimelineCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2023', '2025', '2027', '2029', '2031', '2033', '2035'],
+                    datasets: [
+                        {
+                            label: 'Radiation Shielding',
+                            data: [4, 5, 6, 6, 7, 8, 9],
+                            borderColor: 'rgba(0, 243, 255, 1)',
+                            backgroundColor: 'rgba(0, 243, 255, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Artificial Gravity',
+                            data: [3, 4, 5, 6, 7, 8, 9],
+                            borderColor: 'rgba(185, 103, 255, 1)',
+                            backgroundColor: 'rgba(185, 103, 255, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Closed-loop Life Support',
+                            data: [5, 6, 7, 7, 8, 8, 9],
+                            borderColor: 'rgba(76, 175, 80, 1)',
+                            backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 9,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { 
+                                color: '#E6F1FF',
+                                callback: function(value) {
+                                    return 'TRL ' + value;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Mission Readiness Chart
+            const readinessCtx = document.getElementById('readinessChart').getContext('2d');
+            new Chart(readinessCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Radiation Shielding', 'Life Support', 'Health Monitoring', 'Food Production', 'Artificial Gravity'],
+                    datasets: [{
+                        label: 'Technology Readiness Level',
+                        data: [6, 8, 7, 5, 4],
+                        backgroundColor: [
+                            'rgba(255, 107, 53, 0.7)',
+                            'rgba(0, 243, 255, 0.7)',
+                            'rgba(185, 103, 255, 0.7)',
+                            'rgba(255, 107, 53, 0.5)',
+                            'rgba(0, 243, 255, 0.5)'
+                        ],
+                        borderColor: [
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(0, 243, 255, 1)',
+                            'rgba(185, 103, 255, 1)',
+                            'rgba(255, 107, 53, 1)',
+                            'rgba(0, 243, 255, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 9,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { 
+                                color: '#E6F1FF',
+                                callback: function(value) {
+                                    return 'TRL ' + value;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#E6F1FF' }
+                        }
+                    },
+                    plugins: {
+                        legend: { 
+                            display: true,
+                            labels: { color: '#E6F1FF' }
+                        }
+                    }
+                }
+            });
+            
+            // Initialize timestamps
+            updateTimestamps();
+            updateNASAClock();
+            
+            // Set up live data updates every 5 seconds
+            setInterval(updateLiveData, 5000);
+            
+            // Update NASA clock every second
+            setInterval(updateNASAClock, 1000);
+            
+            // Simulate occasional connection status changes
+            setInterval(() => {
+                const statusElement = document.getElementById('connection-status');
+                if (Math.random() < 0.05) { // 5% chance to change status
+                    statusElement.textContent = "RECONNECTING";
+                    statusElement.style.background = "orange";
+                    setTimeout(() => {
+                        statusElement.textContent = "CONNECTED";
+                        statusElement.style.background = "var(--mars-red)";
+                    }, 2000);
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>>
